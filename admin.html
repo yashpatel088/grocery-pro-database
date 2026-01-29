@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - GroceryHub</title>
+    <link rel="stylesheet" href="grocery.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>GroceryHub</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-item theme-toggle">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </div>
+                <div class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Login Form -->
+    <div class="admin-login-container" id="adminLoginContainer">
+        <div class="admin-login-card">
+            <div class="admin-header">
+                <i class="fas fa-shield-alt"></i>
+                <h2>Admin Access</h2>
+                <p>Enter admin password to continue</p>
+            </div>
+            
+            <form class="admin-login-form" id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="adminPassword" name="adminPassword" required placeholder="Enter admin password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('adminPassword')">
+                            <i class="fas fa-eye" id="adminPassword-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Access Admin Panel
+                </button>
+
+                <div class="admin-setup" id="adminSetup" style="display: none;">
+                    <p>No admin password set. Click below to set up admin access:</p>
+                    <button type="button" class="btn btn-secondary btn-full" onclick="setupAdminPassword()">
+                        <i class="fas fa-cog"></i>
+                        Setup Admin Password
+                    </button>
+                </div>
+            </form>
+
+            <!-- Error/Success Messages -->
+            <div class="message" id="loginMessage" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+                <button class="btn btn-secondary" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalShops">0</h3>
+                        <p>Listed Shops</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalMessages">0</h3>
+                        <p>Contact Messages</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="newsletterCount">0</h3>
+                        <p>Newsletter Subscribers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Management Sections -->
+            <div class="admin-sections">
+                
+                <!-- User Management -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-users"></i> User Management</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="refreshUserData()">
+                            <i class="fas fa-sync"></i>
+                            Refresh
+                        </button>
+                    </div>
+                    <div class="section-content">
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Registered</th>
+                                        <th>Shop Owner</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Users will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shop Management -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-store"></i> Shop Management</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="refreshShopData()">
+                            <i class="fas fa-sync"></i>
+                            Refresh
+                        </button>
+                    </div>
+                    <div class="section-content">
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Shop Name</th>
+                                        <th>Owner</th>
+                                        <th>Category</th>
+                                        <th>Phone</th>
+                                        <th>Rating</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="shopsTableBody">
+                                    <!-- Shops will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Messages -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-envelope"></i> Contact Messages</h3>
+                        <button class="btn btn-sm btn-primary" onclick="addSampleMessage()">
+                            <i class="fas fa-plus"></i>
+                            Add Sample Message
+                        </button>
+                    </div>
+                    <div class="section-content">
+                        <div class="messages-container" id="messagesContainer">
+                            <!-- Messages will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Settings -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-cogs"></i> System Settings</h3>
+                    </div>
+                    <div class="section-content">
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <h4>Change Admin Password</h4>
+                                <button class="btn btn-secondary" onclick="changeAdminPassword()">
+                                    <i class="fas fa-key"></i>
+                                    Change Password
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <h4>Clear All Data</h4>
+                                <button class="btn btn-danger" onclick="clearAllData()">
+                                    <i class="fas fa-trash"></i>
+                                    Clear Data
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <h4>Export Data</h4>
+                                <button class="btn btn-primary" onclick="exportData()">
+                                    <i class="fas fa-download"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GroceryHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check admin status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAdminSetup();
+            checkAdminLogin();
+        });
+
+        // Check if admin password is set
+        function checkAdminSetup() {
+            const adminPassword = localStorage.getItem('adminPassword');
+            if (!adminPassword) {
+                document.getElementById('adminSetup').style.display = 'block';
+                document.querySelector('.form-group').style.display = 'none';
+                document.querySelector('button[type="submit"]').style.display = 'none';
+            }
+        }
+
+        // Check if admin is already logged in
+        function checkAdminLogin() {
+            const adminLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            if (adminLoggedIn === 'true') {
+                showAdminDashboard();
+            }
+        }
+
+        // Setup admin password
+        function setupAdminPassword() {
+            const password = prompt('Set admin password (minimum 6 characters):');
+            if (password && password.length >= 6) {
+                localStorage.setItem('adminPassword', password);
+                showMessage('Admin password set successfully!', 'success', 'loginMessage');
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            } else {
+                showMessage('Password must be at least 6 characters long!', 'error', 'loginMessage');
+            }
+        }
+
+        // Admin login form handling
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const enteredPassword = document.getElementById('adminPassword').value;
+            const storedPassword = localStorage.getItem('adminPassword');
+            
+            if (enteredPassword === storedPassword) {
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                showMessage('Login successful!', 'success', 'loginMessage');
+                setTimeout(() => {
+                    showAdminDashboard();
+                }, 1000);
+            } else {
+                showMessage('Invalid password!', 'error', 'loginMessage');
+            }
+        });
+
+        // Show admin dashboard
+        function showAdminDashboard() {
+            document.getElementById('adminLoginContainer').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'block';
+            loadDashboardData();
+        }
+
+        // Admin logout
+        function adminLogout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            location.reload();
+        }
+
+        // Load dashboard data
+        function loadDashboardData() {
+            loadStats();
+            loadUsers();
+            loadShops();
+            loadMessages();
+        }
+
+        // Load statistics
+        function loadStats() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const shops = JSON.parse(localStorage.getItem('shopDirectory') || '[]');
+            const messages = JSON.parse(localStorage.getItem('contacts') || '[]');
+            const newsletterCount = parseInt(localStorage.getItem('newsletterCount') || '0');
+            
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('totalShops').textContent = shops.length;
+            document.getElementById('totalMessages').textContent = messages.length;
+            document.getElementById('newsletterCount').textContent = newsletterCount;
+        }
+
+        // Load users table
+        function loadUsers() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const tbody = document.getElementById('usersTableBody');
+            
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center">No users registered yet</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${new Date(user.registeredAt).toLocaleDateString()}</td>
+                    <td>${user.isShopOwner ? '<span class="badge badge-success">Yes</span>' : '<span class="badge badge-secondary">No</span>'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="deleteUser('${user.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load shops table
+        function loadShops() {
+            const shops = JSON.parse(localStorage.getItem('shopDirectory') || '[]');
+            const tbody = document.getElementById('shopsTableBody');
+            
+            if (shops.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">No shops listed yet</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = shops.map(shop => `
+                <tr>
+                    <td>${shop.shopName}</td>
+                    <td>${shop.ownerName}</td>
+                    <td><span class="badge badge-primary">${shop.category}</span></td>
+                    <td>${shop.phone}</td>
+                    <td>${shop.rating.toFixed(1)} ⭐</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" onclick="viewShopDetails('${shop.id}')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteShop('${shop.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load messages
+        function loadMessages() {
+            const messages = JSON.parse(localStorage.getItem('contacts') || '[]');
+            const container = document.getElementById('messagesContainer');
+            
+            if (messages.length === 0) {
+                container.innerHTML = '<p class="empty-state">No contact messages yet</p>';
+                return;
+            }
+            
+            container.innerHTML = messages.map(message => `
+                <div class="message-card ${message.status === 'unread' ? 'unread' : ''}">
+                    <div class="message-header">
+                        <h4>${message.name}</h4>
+                        <div class="message-meta">
+                            ${message.rating ? `<div class="message-rating">${'★'.repeat(message.rating)}${'☆'.repeat(5-message.rating)} (${message.rating}/5)</div>` : ''}
+                            <span class="message-date">${new Date(message.date).toLocaleDateString()}</span>
+                            ${message.status === 'unread' ? '<span class="unread-badge">New</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="message-content">
+                        <p><strong>Email:</strong> ${message.email}</p>
+                        <p><strong>Subject:</strong> <span class="subject-badge subject-${message.subject}">${message.subject}</span></p>
+                        <p><strong>Message:</strong> ${message.message}</p>
+                    </div>
+                    <div class="message-actions">
+                        ${message.status === 'unread' ? `<button class="btn btn-sm btn-primary" onclick="markAsRead('${message.id}')">
+                            <i class="fas fa-check"></i>
+                            Mark as Read
+                        </button>` : ''}
+                        <button class="btn btn-sm btn-info" onclick="replyToMessage('${message.id}')">
+                            <i class="fas fa-reply"></i>
+                            Reply
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteMessage('${message.id}')">
+                            <i class="fas fa-trash"></i>
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add sample message for demo
+        function addSampleMessage() {
+            const messages = JSON.parse(localStorage.getItem('contacts') || '[]');
+            const sampleMessage = {
+                id: 'msg_' + Date.now(),
+                name: 'John Doe',
+                email: 'john@example.com',
+                subject: 'Great platform!',
+                message: 'I love using GroceryHub to find local shops. Keep up the good work!',
+                date: new Date().toISOString()
+            };
+            
+            messages.push(sampleMessage);
+            localStorage.setItem('contacts', JSON.stringify(messages));
+            loadMessages();
+            loadStats();
+        }
+
+        // Utility functions
+        function refreshUserData() {
+            loadUsers();
+            loadStats();
+        }
+
+        function refreshShopData() {
+            loadShops();
+            loadStats();
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const filteredUsers = users.filter(user => user.id !== userId);
+                localStorage.setItem('users', JSON.stringify(filteredUsers));
+                loadUsers();
+                loadStats();
+            }
+        }
+
+        function deleteShop(shopId) {
+            if (confirm('Are you sure you want to delete this shop?')) {
+                const shops = JSON.parse(localStorage.getItem('shopDirectory') || '[]');
+                const filteredShops = shops.filter(shop => shop.id !== shopId);
+                localStorage.setItem('shopDirectory', JSON.stringify(filteredShops));
+                loadShops();
+                loadStats();
+            }
+        }
+
+        function deleteMessage(messageId) {
+            if (confirm('Are you sure you want to delete this message?')) {
+                const messages = JSON.parse(localStorage.getItem('contacts') || '[]');
+                const filteredMessages = messages.filter(msg => msg.id !== messageId);
+                localStorage.setItem('contacts', JSON.stringify(filteredMessages));
+                loadMessages();
+                loadStats();
+            }
+        }
+
+        function markAsRead(messageId) {
+            const messages = JSON.parse(localStorage.getItem('contacts') || '[]');
+            const messageIndex = messages.findIndex(msg => msg.id === messageId);
+            if (messageIndex !== -1) {
+                messages[messageIndex].status = 'read';
+                localStorage.setItem('contacts', JSON.stringify(messages));
+                loadMessages();
+                loadStats();
+            }
+        }
+
+        function replyToMessage(messageId) {
+            const messages = JSON.parse(localStorage.getItem('contacts') || '[]');
+            const message = messages.find(msg => msg.id === messageId);
+            if (message) {
+                const subject = `Re: ${message.subject}`;
+                const body = `Dear ${message.name},\n\nThank you for contacting GroceryHub.\n\n[Your response here]\n\nBest regards,\nGroceryHub Team`;
+                const mailtoLink = `mailto:${message.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                window.open(mailtoLink);
+                
+                // Mark as read when replying
+                markAsRead(messageId);
+            }
+        }
+
+        function changeAdminPassword() {
+            const newPassword = prompt('Enter new admin password (minimum 6 characters):');
+            if (newPassword && newPassword.length >= 6) {
+                localStorage.setItem('adminPassword', newPassword);
+                alert('Admin password changed successfully!');
+            } else {
+                alert('Password must be at least 6 characters long!');
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all data? This action cannot be undone!')) {
+                if (confirm('This will delete all users, shops, and messages. Continue?')) {
+                    localStorage.removeItem('users');
+                    localStorage.removeItem('shopDirectory');
+                    localStorage.removeItem('contacts');
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('newsletterCount');
+                    alert('All data cleared successfully!');
+                    loadDashboardData();
+                }
+            }
+        }
+
+        function exportData() {
+            const data = {
+                users: JSON.parse(localStorage.getItem('users') || '[]'),
+                shops: JSON.parse(localStorage.getItem('shopDirectory') || '[]'),
+                messages: JSON.parse(localStorage.getItem('contacts') || '[]'),
+                newsletterCount: localStorage.getItem('newsletterCount') || '0',
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `groceryhub-data-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Password toggle function
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const eye = document.getElementById(fieldId + '-eye');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                eye.classList.remove('fa-eye');
+                eye.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                eye.classList.remove('fa-eye-slash');
+                eye.classList.add('fa-eye');
+            }
+        }
+
+        // Show message function
+        function showMessage(text, type, elementId) {
+            const messageDiv = document.getElementById(elementId);
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

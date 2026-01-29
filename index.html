@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GroceryHub - Your Smart Grocery Management</title>
+    <link rel="stylesheet" href="grocery.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-shopping-cart"></i>
+                <span>GroceryHub</span>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-item theme-toggle">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </div>
+                <div class="nav-item user-section" id="userSection">
+                    <a href="login.html" class="nav-link" id="loginLink">Login</a>
+                    <a href="register.html" class="nav-link" id="registerLink">Register</a>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <span id="welcomeText">Welcome, User</span>
+                        <button class="logout-btn" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="hero-content">
+            <h1>Smart Grocery Management Made Easy</h1>
+            <p>Discover local shops, manage your grocery lists, track expenses, and never miss a great deal!</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('shopDirectory')">Explore Shops</button>
+                <button class="btn btn-secondary" onclick="showLoginPrompt()">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Dashboard (Hidden initially) -->
+    <div class="dashboard" id="customerDashboard" style="display: none;">
+        
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <div class="container">
+                <h2>Quick Actions</h2>
+                <div class="action-grid">
+                    <div class="action-card" onclick="toggleSection('groceryList')">
+                        <i class="fas fa-list"></i>
+                        <h3>My Grocery List</h3>
+                        <p>Manage your shopping items</p>
+                    </div>
+                    <div class="action-card" onclick="toggleSection('expenseTracker')">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Expense Tracker</h3>
+                        <p>Monitor your spending</p>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='list-shop.html'">
+                        <i class="fas fa-store"></i>
+                        <h3>List Your Shop</h3>
+                        <p>Become a shop owner</p>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='contact.html'">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Contact Us</h3>
+                        <p>Send us your feedback</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grocery List Section -->
+        <section class="grocery-list-section" id="groceryList" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>My Grocery List</h2>
+                    <button class="btn btn-primary" onclick="showAddItemModal()">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+                <div class="grocery-list" id="groceryListContainer">
+                    <!-- Grocery items will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Expense Tracker Section -->
+        <section class="expense-tracker-section" id="expenseTracker" style="display: none;">
+            <div class="container">
+                <h2>Expense Tracker</h2>
+                <div class="expense-card">
+                    <div class="budget-section">
+                        <h3>Monthly Budget</h3>
+                        <div class="budget-display">
+                            <span class="budget-amount" id="budgetAmount">₹0</span>
+                            <button class="btn btn-secondary" onclick="setBudget()">Set Budget</button>
+                        </div>
+                    </div>
+                    <div class="expense-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="expense-details">
+                            <span>Spent: ₹<span id="spentAmount">0</span></span>
+                            <span>Remaining: ₹<span id="remainingAmount">0</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+
+    <!-- Shop Directory Section -->
+    <section class="shop-directory" id="shopDirectory">
+        <div class="container">
+            <h2>Community Shops</h2>
+            <div class="shop-filter">
+                <select id="categoryFilter" onchange="filterShops()">
+                    <option value="all">All Categories</option>
+                    <option value="grocery">Grocery</option>
+                    <option value="organic">Organic</option>
+                    <option value="supermarket">Supermarket</option>
+                    <option value="specialty">Specialty</option>
+                </select>
+            </div>
+            <div class="shop-grid" id="shopGrid">
+                <!-- Shops will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sale Alerts Section -->
+    <section class="sale-alerts">
+        <div class="container">
+            <h2>Today's Best Deals</h2>
+            <div class="alert-grid" id="alertGrid">
+                <!-- Sale alerts will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GroceryHub</h3>
+                    <p>Your smart grocery management solution</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#shopDirectory">Find Shops</a></li>
+                        <li><a href="list-shop.html">List Your Shop</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="admin.html">Admin</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@groceryhub.com</p>
+                    <p>Phone: +91 12345 67890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GroceryHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Item Modal -->
+    <div class="modal" id="addItemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Add Grocery Item</h3>
+                <span class="close" onclick="closeModal('addItemModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addItemForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemName">Item Name *</label>
+                            <div class="input-group">
+                                <i class="fas fa-shopping-basket"></i>
+                                <input type="text" id="itemName" required placeholder="e.g., Bananas, Milk, Rice">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemBrand">Brand (Optional)</label>
+                            <div class="input-group">
+                                <i class="fas fa-tag"></i>
+                                <input type="text" id="itemBrand" placeholder="e.g., Amul, Tata, Organic">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemQuantity">Quantity *</label>
+                            <div class="input-group">
+                                <i class="fas fa-balance-scale"></i>
+                                <input type="text" id="itemQuantity" required placeholder="e.g., 1 kg, 2 liters, 5 pieces">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemPrice">Expected Price (₹)</label>
+                            <div class="input-group">
+                                <i class="fas fa-rupee-sign"></i>
+                                <input type="number" id="itemPrice" step="0.01" min="0" placeholder="0.00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemCategory">Category *</label>
+                            <div class="input-group">
+                                <i class="fas fa-list-alt"></i>
+                                <select id="itemCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="fruits">🍎 Fruits</option>
+                                    <option value="vegetables">🥕 Vegetables</option>
+                                    <option value="dairy">🥛 Dairy & Eggs</option>
+                                    <option value="grains">🌾 Grains & Cereals</option>
+                                    <option value="meat">🍖 Meat & Seafood</option>
+                                    <option value="beverages">🥤 Beverages</option>
+                                    <option value="snacks">🍿 Snacks</option>
+                                    <option value="spices">🌶️ Spices & Condiments</option>
+                                    <option value="cleaning">🧽 Cleaning Supplies</option>
+                                    <option value="personal">🧴 Personal Care</option>
+                                    <option value="other">📦 Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemPriority">Priority</label>
+                            <div class="input-group">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <select id="itemPriority">
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemNotes">Notes (Optional)</label>
+                        <div class="input-group">
+                            <i class="fas fa-sticky-note"></i>
+                            <textarea id="itemNotes" rows="3" placeholder="Any specific requirements, preferences, or reminders..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="itemUrgent">
+                            <span class="checkmark"></span>
+                            Mark as urgent (needed today)
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('addItemModal')">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="customer-functions.js"></script>
+</body>
+</html>
